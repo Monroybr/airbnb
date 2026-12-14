@@ -1,39 +1,40 @@
-@use 'base/variables' as v;
-@use 'base/mixins' as m;
-
-.destinos{
-    &__grid{
-        @include m.grid(1, 2rem);
-
-        @include m.tablet { 
-            @include m.grid(2, 2rem);
-        }
-
-        @include m.desktop { 
-            @include m.grid(4,2rem);
-        }
-    }
+.seccion { padding:0; margin:5.5rem auto; scroll-margin-top:2rem; }
+h2 { font-size:clamp(2.4rem,3vw,3.5rem); line-height:1.2; letter-spacing:-.04em; }
+.fila {
+    display:flex; align-items:center; gap:1rem; margin-bottom:2.4rem;
+    h2 { margin-right:auto; }
+    button { background:white; border-radius:50%; border:1px solid #cad6d4; width:4rem; height:4rem; flex:none; }
+    button:hover { color:white; background:var(--verde); }
+    button:disabled { opacity:.45; cursor:default; }
 }
-
-.destino{
-    display: flex;
-    justify-content: space-evenly;
-    gap: 2rem;
-    align-items: center;
-    &__imagen{
-        width: 14rem;
-        &:hover{
-            background-color: #f0f0f0;
-            border-radius: 15rem;
-            box-shadow: 0px 6px 20px rgb(0 0 0 / 40%);
-            cursor: pointer;
-        }
+#resultado { font-size:1.5rem; }
+.destinos__grid {
+    display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 6rem)/4);
+    gap:2rem; overflow:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+}
+.destino {
+    display:flex; align-items:center; gap:1.5rem; scroll-snap-align:start;
+    border:1px solid #e1e8e6; border-radius:1.8rem; padding:1.2rem;
+    &__imagen { width:34%; flex:none; }
+    &__nombre { font-size:1.7rem; }
+    &__distancia { font-size:1.4rem; color:#657270; margin:.4rem 0; }
+}
+@media(max-width:1050px){ .destinos__grid { grid-auto-columns:38%; } }
+@media(max-width:720px){ .destinos__grid { grid-auto-columns:76%; } .seccion { margin:3.6rem auto; } }
+.destino[hidden] { display:none; }
+.destino {
+    position:relative;
+    button {
+        background:none; border:none; padding:0; color:inherit; text-align:left;
+        &::after { content:""; position:absolute; inset:0; }
     }
-
-    &__nombre,
-    &__distancia{
-        margin: 0;
-    }
-
-    
+    &:hover, &:focus-within { border-color:var(--verde); color:var(--verde); }
+}
+#estancias {
+    p { font-size:1.5rem; color:#526360; line-height:1.5; }
+    article p { margin:.5rem 0; }
+    strong { display:block; margin-top:1rem; }
+    a { color:var(--verde); text-decoration:underline; }
+    .aviso { margin-top:2.5rem; font-size:1.3rem; }
+    @media(max-width:550px) { .lugares__grid { grid-template-columns:1fr; } }
 }

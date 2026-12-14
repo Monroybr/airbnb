@@ -1,32 +1,23 @@
-@use 'base/variables' as v;
-@use 'base/mixins' as m;
-
-.barra{
-    display: none;
-
-    @include m.tablet { 
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    &__nombre,
-    &__link{
-        background-color: v.$blanco;
-        color: v.$negro;
-        padding: .5rem;
-        border-radius: 10rem;
-        font-weight: 700;
-        margin: 0;
-        @include m.desktop { 
-            padding: 1.5rem;
-        }
-        &:hover{
-            background-color: #f0f0f0;
-            border-radius: 10rem;
-            box-shadow: 0px 6px 20px rgb(0 0 0 / 40%);
-        }
-        
-    }
-
+body { color:#182d2b; --verde:#007968; }
+.contenedor { width:88%; }
+svg { width:2.2rem; height:2.2rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+a { color:inherit; }
+a:hover { color:var(--verde); text-decoration:underline; }
+button, summary { cursor:pointer; }
+.barra, .barra nav, .barra a, button {
+    display:flex; align-items:center; justify-content:center; gap:1rem;
+}
+.barra {
+    min-height:8rem; justify-content:space-between; font-size:1.5rem;
+    nav { gap:3.6rem; }
+}
+.marca {
+    color:var(--verde); font-size:3rem; font-weight:bold; letter-spacing:-1.5px;
+    svg { width:4.2rem; height:4.2rem; stroke-width:2.2; }
+}
+.host { border:1px solid #cedbd8; border-radius:4rem; padding:1.2rem 1.8rem; font-size:1.4rem; }
+@media(max-width:850px){
+    .barra { flex-wrap:wrap; padding:1rem 0; }
+    .barra nav { order:3; width:100%; gap:0; justify-content:space-between; padding:.6rem 0; font-size:clamp(1.2rem,3.4vw,1.5rem); }
+    .host { padding:.8rem 1rem; font-size:1.2rem; }
 }

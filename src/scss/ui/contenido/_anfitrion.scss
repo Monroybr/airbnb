@@ -1,47 +1,7 @@
-@use 'base/variables' as v;
-@use 'base/mixins' as m;
-
-.anfitrion{
-    color: v.$blanco;
-    display: grid;
-    grid-template-rows: repeat(2, 1fr);
-    row-gap: 10rem;
-    padding: 5rem;
-    background-image: linear-gradient(to bottom, v.$negro 0%, v.$negro 50%, transparent 50%),url(/build/img/anfitrion.jpg);
-    background-size: 100%, 60rem;
-    background-repeat: no-repeat;
-    background-position: center, center bottom;
-
-    @include m.telefono { 
-        background-size: 100%, 70rem;
-        background-position: center, center 200%;
-    }
-
-    @include m.tablet { 
-        grid-template-rows: unset;
-        background-image: linear-gradient(to right, v.$negro 0%, v.$negro 45%, transparent 55%),url(/build/img/anfitrion.jpg);
-        background-size: 100%, auto;
-        background-repeat: no-repeat;
-        background-position: center, 50% 20%;
-        padding: 15rem 5rem;
-    }
-    @include m.desktop { 
-        background-position: center, right 20%;
-    }
-
-    &__contenido{
-        @include m.tablet { 
-            max-width: 50%;
-        }
-    }
-    &__texto{
-        color: v.$blanco;
-    }
-
-    &__informacion{
-        @include m.boton(v.$blanco, v.$negro);
-        border-radius: 1rem;
-        padding-top: 1rem;
-        padding-bottom: 2rem;
-    }
+.anfitrion {
+    color:white; border-radius:2rem; padding:6%;
+    background:linear-gradient(90deg,#071d1b,transparent),url(../img/anfitrion.webp) center / cover;
+    &__contenido { max-width:42rem; }
+    p, details { color:white; font-size:1.7rem; line-height:1.6; text-shadow:0 1px 3px black; }
+    summary { background:white; color:#123832; width:fit-content; padding:1rem 2rem; border-radius:3rem; text-shadow:none; margin-bottom:1rem; }
 }
